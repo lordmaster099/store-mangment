@@ -1,0 +1,23 @@
+package DAO;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class Connexion {
+    private static Connection maCx;
+
+    private Connexion() {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            maCx = DriverManager.getConnection("jdbc:mysql://localhost:3306/mystour", "root", "");
+        } catch (SQLException | ClassNotFoundException e) {
+            System.out.println("Erreur de connexion : " + e.getMessage());
+        }
+    }
+
+    public static Connection getInstance() {
+        if (maCx == null) new Connexion();
+        return maCx;
+    }
+}
